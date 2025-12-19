@@ -20,6 +20,7 @@ import {
 import { DayPicker } from "react-day-picker";
 import "react-day-picker/dist/style.css"; 
 import clsx from "clsx";
+import Link from "next/link";
 
 // --- MOCK DATA ---
 
@@ -224,6 +225,10 @@ export default function CompanyDashboard() {
 
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
             {domains.map((domain) => (
+              <Link 
+                key={domain.id} 
+                href={`/personal/${domain.name.toLowerCase().replace("/", "-").replace(/\s+/g, "-")}`}
+              >    
               <div 
                 key={domain.id} 
                 className="group relative flex flex-col rounded-xl overflow-hidden bg-white dark:bg-black border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-all cursor-pointer"
@@ -255,6 +260,7 @@ export default function CompanyDashboard() {
                   </div>
                 </div>
               </div>
+              </Link>
             ))}
           </div>
         </div>
