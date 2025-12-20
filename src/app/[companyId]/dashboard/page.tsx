@@ -21,6 +21,7 @@ import { DayPicker } from "react-day-picker";
 import "react-day-picker/dist/style.css"; 
 import clsx from "clsx";
 import Link from "next/link";
+import {useParams} from "next/navigation";
 
 // --- MOCK DATA ---
 
@@ -73,6 +74,8 @@ const events = [
 export default function CompanyDashboard() {
   const [date, setDate] = useState<Date | undefined>(new Date());
   const [heatmapData, setHeatmapData] = useState<number[]>([]);
+  const params = useParams();
+  const companyId = params.companyId as string;
 
   // UPDATED: Generate 60 items (3 rows * 20 columns)
   useEffect(() => {
@@ -227,7 +230,7 @@ export default function CompanyDashboard() {
             {domains.map((domain) => (
               <Link 
                 key={domain.id} 
-                href={`/personal/${domain.name.toLowerCase().replace("/", "-").replace(/\s+/g, "-")}`}
+                href={`/${companyId}/${domain.name.toLowerCase().replace("/", "-").replace(/\s+/g, "-")}`}
               >    
               <div 
                 key={domain.id} 
